@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>西班牙語文法總表 A1–B1 | Gramática del Español</title>
+<style>
+  :root{
+    --bg:#fafaf7;
+    --card:#ffffff;
+    --ink:#23201c;
+    --muted:#7a736a;
+    --line:#e7e2d8;
+    --a1:#2e7d32;
+    --a1bg:#e8f5e9;
+    --a2:#1565c0;
+    --a2bg:#e3f2fd;
+    --b1:#c62828;
+    --b1bg:#fdecea;
+    --accent:#b8442b;
+    --shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.04);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    background:linear-gradient(135deg,#b8442b,#d9803a);
+    color:#fff;
+    padding:48px 24px 40px;
+    text-align:center;
+  }
+  header h1{margin:0 0 8px;font-size:2rem;letter-spacing:.5px;}
+  header .es{font-size:1.05rem;opacity:.9;font-style:italic;}
+  header p{margin:14px auto 0;max-width:680px;opacity:.92;font-size:.95rem;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px;}
+
+  /* 篩選列 */
+  .toolbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(250,250,247,.92);
+    backdrop-filter:blur(8px);
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  }
+  .toolbar .label{font-size:.85rem;color:var(--muted);margin-right:4px;}
+  .filter-btn{
+    border:1px solid var(--line);
+    background:var(--card);
+    color:var(--ink);
+    padding:7px 16px;border-radius:999px;
+    font-size:.9rem;cursor:pointer;font-family:inherit;
+    transition:.15s;
+  }
+  .filter-btn:hover{border-color:var(--accent);}
+  .filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .search{
+    margin-left:auto;flex:1;min-width:180px;max-width:320px;
+    padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+    font-size:.9rem;font-family:inherit;background:var(--card);
+  }
+  .search:focus{outline:none;border-color:var(--accent);}
+
+  /* 等級索引 */
+  .level-nav{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px;}
+  .level-nav a{
+    text-decoration:none;font-size:.85rem;font-weight:600;
+    padding:5px 12px;border-radius:8px;
+  }
+
+  section.level{margin-top:40px;}
+  .level-head{
+    display:flex;align-items:center;gap:12px;
+    padding-bottom:10px;border-bottom:2px solid var(--line);margin-bottom:6px;
+  }
+  .level-head h2{margin:0;font-size:1.5rem;}
+  .badge{
+    font-size:.8rem;font-weight:700;padding:3px 12px;border-radius:999px;color:#fff;
+  }
+  .badge.A1{background:var(--a1);}
+  .badge.A2{background:var(--a2);}
+  .badge.B1{background:var(--b1);}
+  .level-desc{color:var(--muted);font-size:.92rem;margin:4px 0 20px;}
+
+  /* 卡片 */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    margin-bottom:18px;
+    overflow:hidden;
+    border-left:5px solid transparent;
+  }
+  .card[data-level="A1"]{border-left-color:var(--a1);}
+  .card[data-level="A2"]{border-left-color:var(--a2);}
+  .card[data-level="B1"]{border-left-color:var(--b1);}
+  .card-head{
+    display:flex;align-items:center;gap:10px;
+    padding:16px 20px;cursor:pointer;user-select:none;
+  }
+  .card-head:hover{background:#fcfbf8;}
+  .card-head .tag{
+    font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:6px;
+  }
+  .card[data-level="A1"] .tag{background:var(--a1bg);color:var(--a1);}
+  .card[data-level="A2"] .tag{background:var(--a2bg);color:var(--a2);}
+  .card[data-level="B1"] .tag{background:var(--b1bg);color:var(--b1);}
+  .card-head h3{margin:0;font-size:1.08rem;flex:1;}
+  .card-head .es-title{color:var(--muted);font-size:.85rem;font-style:italic;font-weight:400;}
+  .chevron{transition:.2s;color:var(--muted);font-size:.9rem;}
+  .card.open .chevron{transform:rotate(90deg);}
+
+  .card-body{display:none;padding:0 20px 20px;border-top:1px solid var(--line);}
+  .card.open .card-body{display:block;}
+  .card-body .use{margin:16px 0 4px;color:var(--ink);}
+  .card-body .use strong{color:var(--accent);}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.93rem;}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:#f7f5f0;font-weight:600;color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.4px;}
+  td .es{color:#1a3a5c;font-weight:500;}
+
+  .examples{margin:14px 0 0;}
+  .examples li{margin-bottom:8px;list-style:none;padding-left:22px;position:relative;}
+  .examples li:before{content:"›";position:absolute;left:4px;color:var(--accent);font-weight:700;}
+  .examples .es{color:#1a3a5c;font-weight:500;}
+  .examples .zh{color:var(--muted);font-size:.88rem;}
+  .tip{
+    margin-top:14px;padding:12px 14px;background:#fff8e1;border-radius:10px;
+    font-size:.88rem;border-left:3px solid #f0a500;
+  }
+  .tip b{color:#a16207;}
+
+  .hidden{display:none!important;}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 20px;}
+  .count{font-size:.82rem;color:var(--muted);margin-top:4px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>西班牙語文法總表 · A1–B1</h1>
+  <div class="es">Cuadro de Gramática Española</div>
+  <p>涵蓋從零基礎到中級（B1）的核心文法重點，依 CEFR 等級分類，每個主題附用法說明、變化表與雙語例句。點擊卡片展開內容。</p>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <span class="label">等級篩選：</span>
+    <button class="filter-btn active" data-filter="all">全部</button>
+    <button class="filter-btn" data-filter="A1">A1</button>
+    <button class="filter-btn" data-filter="A2">A2</button>
+    <button class="filter-btn" data-filter="B1">B1</button>
+    <input type="text" class="search" id="search" placeholder="搜尋主題… (例：subjuntivo, 過去式)">
+  </div>
+  <div class="count" id="count"></div>
+
+  <div class="level-nav">
+    <a href="#A1" style="background:var(--a1bg);color:var(--a1);">A1 基礎</a>
+    <a href="#A2" style="background:var(--a2bg);color:var(--a2);">A2 初級</a>
+    <a href="#B1" style="background:var(--b1bg);color:var(--b1);">B1 中級</a>
+  </div>
+
+  <!-- ============ A1 ============ -->
+  <section class="level" id="A1">
+    <div class="level-head">
+      <span class="badge A1">A1</span>
+      <h2>基礎入門</h2>
+    </div>
+    <p class="level-desc">能理解並使用日常基本表達、自我介紹、簡單描述。重點：名詞性數、冠詞、現在式、基本動詞。</p>
+
+    <!-- A1 cards -->
+    <div class="card" data-level="A1">
+      <div class="card-head"><span class="tag">A1</span><h3>名詞的性與數 <span class="es-title">Género y número</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>西語名詞分陽性、陰性；複數通常加 -s / -es。</p>
+        <table>
+          <tr><th>規則</th><th>單數</th><th>複數</th></tr>
+          <tr><td>-o 多為陽性</td><td class="es">el libro</td><td class="es">los libros</td></tr>
+          <tr><td>-a 多為陰性</td><td class="es">la casa</td><td class="es">las casas</td></tr>
+          <tr><td>子音結尾 +es</td><td class="es">el profesor</td><td class="es">los profesores</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">La mesa es grande.</span> <span class="zh">這張桌子很大。</span></li>
+          <li><span class="es">Los estudiantes son simpáticos.</span> <span class="zh">學生們很親切。</span></li>
+        </ul>
+        <div class="tip"><b>注意：</b>例外不少，如 <span class="es">el día</span>（陽性）、<span class="es">la mano</span>（陰性）。</div>
+      </div>
+    </div>
+
+    <div class="card" data-level="A1">
+      <div class="card-head"><span class="tag">A1</span><h3>定冠詞與不定冠詞 <span class="es-title">Artículos</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>冠詞需與名詞性數一致。</p>
+        <table>
+          <tr><th></th><th>陽單</th><th>陰單</th><th>陽複</th><th>陰複</th></tr>
+          <tr><td>定冠詞</td><td class="es">el</td><td class="es">la</td><td class="es">los</td><td class="es">las</td></tr>
+          <tr><td>不定冠詞</td><td class="es">un</td><td class="es">una</td><td class="es">unos</td><td class="es">unas</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">el coche / un coche</span> <span class="zh">這輛車 / 一輛車</span></li>
+          <li><span class="es">Quiero unas manzanas.</span> <span class="zh">我想要一些蘋果。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" data-level="A1">
+      <div class="card-head"><span class="tag">A1</span><h3>主格人稱代名詞 <span class="es-title">Pronombres personales</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <table>
+          <tr><th>單數</th><th>複數</th></tr>
+          <tr><td class="es">yo 我</td><td class="es">nosotros/as 我們</td></tr>
+          <tr><td class="es">tú 你</td><td class="es">vosotros/as 你們</td></tr>
+          <tr><td class="es">él / ella / usted 他/她/您</td><td class="es">ellos / ellas / ustedes 他們/您們</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">Yo soy de Taiwán.</span> <span class="zh">我來自台灣。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" data-level="A1">
+      <div class="card-head"><span class="tag">A1</span><h3>SER 與 ESTAR（be 動詞）<span class="es-title">Ser / Estar</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong><strong>SER</strong> 表本質、身份、特徵；<strong>ESTAR</strong> 表狀態、位置、感受。</p>
+        <table>
+          <tr><th>人稱</th><th>SER</th><th>ESTAR</th></tr>
+          <tr><td>yo</td><td class="es">soy</td><td class="es">estoy</td></tr>
+          <tr><td>tú</td><td class="es">eres</td><td class="es">estás</td></tr>
+          <tr><td>él/ella</td><td class="es">es</td><td class="es">está</td></tr>
+          <tr><td>nosotros</td><td class="es">somos</td><td class="es">estamos</td></tr>
+          <tr><td>vosotros</td><td class="es">sois</td><td class="es">estáis</td></tr>
+          <tr><td>ellos</td><td class="es">son</td><td class="es">están</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">Soy médico.</span> <span class="zh">我是醫生。（身份 → SER）</span></li>
+          <li><span class="es">Estoy cansado.</span> <span class="zh">我很累。（狀態 → ESTAR）</span></li>
+          <li><span class="es">Madrid está en España.</span> <span class="zh">馬德里在西班牙。（位置 → ESTAR）</span></li>
+        </ul>
+        <div class="tip"><b>對比：</b><span class="es">Es aburrido</span>（他很無聊／無趣的人）vs <span class="es">Está aburrido</span>（他覺得無聊）。</div>
+      </div>
+    </div>
+
+    <div class="card" data-level="A1">
+      <div class="card-head"><span class="tag">A1</span><h3>現在式：規則動詞 <span class="es-title">Presente regular</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>動詞分 -AR / -ER / -IR 三類，依人稱變化字尾。</p>
+        <table>
+          <tr><th>人稱</th><th>hablar (說)</th><th>comer (吃)</th><th>vivir (住)</th></tr>
+          <tr><td>yo</td><td class="es">hablo</td><td class="es">como</td><td class="es">vivo</td></tr>
+          <tr><td>tú</td><td class="es">hablas</td><td class="es">comes</td><td class="es">vives</td></tr>
+          <tr><td>él/ella</td><td class="es">habla</td><td class="es">come</td><td class="es">vive</td></tr>
+          <tr><td>nosotros</td><td class="es">hablamos</td><td class="es">comemos</td><td class="es">vivimos</td></tr>
+          <tr><td>vosotros</td><td class="es">habláis</td><td class="es">coméis</td><td class="es">vivís</td></tr>
+          <tr><td>ellos</td><td class="es">hablan</td><td class="es">comen</td><td class="es">viven</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">Hablo español un poco.</span> <span class="zh">我會說一點西語。</span></li>
+          <li><span class="es">¿Dónde vives?</span> <span class="zh">你住在哪裡？</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" data-level="A1">
+      <div class="card-head"><span class="tag">A1</span><h3>現在式：常見不規則動詞 <span class="es-title">Verbos irregulares</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <table>
+          <tr><th>動詞</th><th>yo</th><th>tú</th><th>él</th><th>nos.</th><th>ellos</th></tr>
+          <tr><td class="es">tener 有</td><td class="es">tengo</td><td class="es">tienes</td><td class="es">tiene</td><td class="es">tenemos</td><td class="es">tienen</td></tr>
+          <tr><td class="es">ir 去</td><td class="es">voy</td><td class="es">vas</td><td class="es">va</td><td class="es">vamos</td><td class="es">van</td></tr>
+          <tr><td class="es">hacer 做</td><td class="es">hago</td><td class="es">haces</td><td class="es">hace</td><td class="es">hacemos</td><td class="es">hacen</td></tr>
+          <tr><td class="es">querer 想要</td><td class="es">quiero</td><td class="es">quieres</td><td class="es">quiere</td><td class="es">queremos</td><td class="es">quieren</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">Tengo veinte años.</span> <span class="zh">我二十歲。</span></li>
+          <li><span class="es">Voy al cine.</span> <span class="zh">我去看電影。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" data-level="A1">
+      <div class="card-head"><span class="tag">A1</span><h3>形容詞的一致性 <span class="es-title">Concordancia del adjetivo</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>形容詞需與名詞性數一致，通常放在名詞後。</p>
+        <ul class="examples">
+          <li><span class="es">un chico alto / una chica alta</span> <span class="zh">高的男孩／高的女孩</span></li>
+          <li><span class="es">los coches rojos</span> <span class="zh">紅色的車（複數）</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" data-level="A1">
+      <div class="card-head"><span class="tag">A1</span><h3>所有格與指示詞 <span class="es-title">Posesivos y demostrativos</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <table>
+          <tr><th>所有格</th><th>指示詞</th></tr>
+          <tr><td class="es">mi / tu / su / nuestro</td><td class="es">este 這 / ese 那 / aquel 那(遠)</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">Mi casa es pequeña.</span> <span class="zh">我的房子很小。</span></li>
+          <li><span class="es">Este libro es interesante.</span> <span class="zh">這本書很有趣。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" data-level="A1">
+      <div class="card-head"><span class="tag">A1</span><h3>疑問詞 <span class="es-title">Interrogativos</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <table>
+          <tr><td class="es">qué 什麼</td><td class="es">quién 誰</td><td class="es">dónde 哪裡</td></tr>
+          <tr><td class="es">cuándo 何時</td><td class="es">cómo 如何</td><td class="es">por qué 為什麼</td></tr>
+          <tr><td class="es">cuánto 多少</td><td class="es">cuál 哪一個</td><td></td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">¿Cómo te llamas?</span> <span class="zh">你叫什麼名字？</span></li>
+          <li><span class="es">¿Cuánto cuesta?</span> <span class="zh">多少錢？</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" data-level="A1">
+      <div class="card-head"><span class="tag">A1</span><h3>GUSTAR 類動詞 <span class="es-title">Verbo gustar</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>結構與中文相反：<span class="es">me gusta + 單數/動詞</span>、<span class="es">me gustan + 複數</span>。</p>
+        <ul class="examples">
+          <li><span class="es">Me gusta el café.</span> <span class="zh">我喜歡咖啡。</span></li>
+          <li><span class="es">Me gustan los gatos.</span> <span class="zh">我喜歡貓（複數）。</span></li>
+          <li><span class="es">¿Te gusta bailar?</span> <span class="zh">你喜歡跳舞嗎？</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ A2 ============ -->
+  <section class="level" id="A2">
+    <div class="level-head">
+      <span class="badge A2">A2</span>
+      <h2>初級進階</h2>
+    </div>
+    <p class="level-desc">能描述過去與未來、表達意願與比較。重點：過去式（兩種）、未來式、命令式、受詞代名詞、反身動詞。</p>
+
+    <div class="card" data-level="A2">
+      <div class="card-head"><span class="tag">A2</span><h3>近未來與現在進行 <span class="es-title">Ir a + inf. / Estar + gerundio</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <ul class="examples">
+          <li><span class="es">Voy a estudiar.</span> <span class="zh">我要去念書。（近未來）</span></li>
+          <li><span class="es">Estoy comiendo.</span> <span class="zh">我正在吃飯。（進行式）</span></li>
+        </ul>
+        <div class="tip"><b>動名詞：</b>-ar → -ando（hablando）；-er/-ir → -iendo（comiendo, viviendo）。</div>
+      </div>
+    </div>
+
+    <div class="card" data-level="A2">
+      <div class="card-head"><span class="tag">A2</span><h3>過去式：現在完成 <span class="es-title">Pretérito perfecto</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong><span class="es">haber（現在式）+ 過去分詞</span>，表示與現在相關／剛發生的動作。</p>
+        <table>
+          <tr><th>haber</th><th>過去分詞規則</th></tr>
+          <tr><td class="es">he, has, ha, hemos, habéis, han</td><td class="es">-ar→-ado / -er,-ir→-ido</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">Hoy he comido paella.</span> <span class="zh">今天我吃了西班牙海鮮飯。</span></li>
+          <li><span class="es">¿Has visto la película?</span> <span class="zh">你看過那部電影了嗎？</span></li>
+        </ul>
+        <div class="tip"><b>不規則分詞：</b><span class="es">hacer→hecho, ver→visto, escribir→escrito, abrir→abierto, decir→dicho.</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-level="A2">
+      <div class="card-head"><span class="tag">A2</span><h3>過去式：簡單過去（點過去）<span class="es-title">Pretérito indefinido</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>已完成、有明確時間點的過去動作。</p>
+        <table>
+          <tr><th>人稱</th><th>hablar</th><th>comer</th><th>vivir</th></tr>
+          <tr><td>yo</td><td class="es">hablé</td><td class="es">comí</td><td class="es">viví</td></tr>
+          <tr><td>tú</td><td class="es">hablaste</td><td class="es">comiste</td><td class="es">viviste</td></tr>
+          <tr><td>él/ella</td><td class="es">habló</td><td class="es">comió</td><td class="es">vivió</td></tr>
+          <tr><td>nosotros</td><td class="es">hablamos</td><td class="es">comimos</td><td class="es">vivimos</td></tr>
+          <tr><td>ellos</td><td class="es">hablaron</td><td class="es">comieron</td><td class="es">vivieron</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">Ayer fui al mercado.</span> <span class="zh">昨天我去了市場。</span></li>
+          <li><span class="es">Nací en 1995.</span> <span class="zh">我在1995年出生。</span></li>
+        </ul>
+        <div class="tip"><b>常見不規則：</b><span class="es">ser/ir→fui, tener→tuve, estar→estuve, hacer→hice, poder→pude.</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-level="A2">
+      <div class="card-head"><span class="tag">A2</span><h3>過去式：未完成過去 <span class="es-title">Pretérito imperfecto</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>過去的習慣、描述背景、持續狀態。</p>
+        <table>
+          <tr><th>人稱</th><th>hablar</th><th>comer / vivir</th></tr>
+          <tr><td>yo</td><td class="es">hablaba</td><td class="es">comía / vivía</td></tr>
+          <tr><td>tú</td><td class="es">hablabas</td><td class="es">comías</td></tr>
+          <tr><td>él/ella</td><td class="es">hablaba</td><td class="es">comía</td></tr>
+          <tr><td>nosotros</td><td class="es">hablábamos</td><td class="es">comíamos</td></tr>
+          <tr><td>ellos</td><td class="es">hablaban</td><td class="es">comían</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">Cuando era niño, jugaba al fútbol.</span> <span class="zh">我小時候常踢足球。</span></li>
+          <li><span class="es">Hacía frío y llovía.</span> <span class="zh">天氣很冷而且在下雨。（背景）</span></li>
+        </ul>
+        <div class="tip"><b>對比：</b>Indefinido（單一完成事件）vs Imperfecto（背景／習慣）：<span class="es">Comía cuando sonó el teléfono.</span> 我正在吃飯時電話響了。</div>
+      </div>
+    </div>
+
+    <div class="card" data-level="A2">
+      <div class="card-head"><span class="tag">A2</span><h3>直接與間接受詞代名詞 <span class="es-title">Pronombres OD / OI</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <table>
+          <tr><th>直接受詞 (OD)</th><th>間接受詞 (OI)</th></tr>
+          <tr><td class="es">me, te, lo/la, nos, os, los/las</td><td class="es">me, te, le, nos, os, les</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">¿El libro? Lo tengo.</span> <span class="zh">那本書？我有它。</span></li>
+          <li><span class="es">Le doy un regalo a María.</span> <span class="zh">我給瑪麗亞一個禮物。</span></li>
+          <li><span class="es">Se lo doy.</span> <span class="zh">我把它給他。（le+lo→se lo）</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" data-level="A2">
+      <div class="card-head"><span class="tag">A2</span><h3>反身動詞 <span class="es-title">Verbos reflexivos</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>動作回到主詞本身，常見於日常作息。</p>
+        <ul class="examples">
+          <li><span class="es">Me levanto a las siete.</span> <span class="zh">我七點起床。</span></li>
+          <li><span class="es">¿Cómo te llamas?</span> <span class="zh">你叫什麼名字？（llamarse）</span></li>
+          <li><span class="es">Nos acostamos tarde.</span> <span class="zh">我們很晚睡。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" data-level="A2">
+      <div class="card-head"><span class="tag">A2</span><h3>比較級與最高級 <span class="es-title">Comparativos y superlativos</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <table>
+          <tr><th>類型</th><th>結構</th></tr>
+          <tr><td>較…</td><td class="es">más + adj + que</td></tr>
+          <tr><td>較不…</td><td class="es">menos + adj + que</td></tr>
+          <tr><td>一樣…</td><td class="es">tan + adj + como</td></tr>
+          <tr><td>最…</td><td class="es">el/la más + adj</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">Juan es más alto que Pedro.</span> <span class="zh">胡安比佩德羅高。</span></li>
+          <li><span class="es">Es la ciudad más grande.</span> <span class="zh">這是最大的城市。</span></li>
+        </ul>
+        <div class="tip"><b>不規則：</b><span class="es">bueno→mejor, malo→peor, grande→mayor, pequeño→menor.</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-level="A2">
+      <div class="card-head"><span class="tag">A2</span><h3>未來式（簡單未來）<span class="es-title">Futuro simple</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>原形動詞 + 字尾（三類共用），表未來或推測。</p>
+        <table>
+          <tr><th>人稱</th><th>字尾</th><th>hablar</th></tr>
+          <tr><td>yo / tú / él</td><td class="es">-é / -ás / -á</td><td class="es">hablaré, hablarás, hablará</td></tr>
+          <tr><td>nos / vos / ellos</td><td class="es">-emos / -éis / -án</td><td class="es">hablaremos, hablaréis, hablarán</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">Mañana iré a la playa.</span> <span class="zh">明天我會去海邊。</span></li>
+          <li><span class="es">¿Qué hora será?</span> <span class="zh">會是幾點呢？（推測）</span></li>
+        </ul>
+        <div class="tip"><b>不規則字根：</b><span class="es">tener→tendr-, hacer→har-, poder→podr-, salir→saldr-.</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-level="A2">
+      <div class="card-head"><span class="tag">A2</span><h3>肯定命令式 <span class="es-title">Imperativo afirmativo</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>給予命令、指示、建議（tú / usted）。</p>
+        <ul class="examples">
+          <li><span class="es">¡Habla más despacio!</span> <span class="zh">說慢一點！</span></li>
+          <li><span class="es">Come la fruta.</span> <span class="zh">把水果吃掉。</span></li>
+          <li><span class="es">Tome asiento, por favor.</span> <span class="zh">請坐。（usted）</span></li>
+        </ul>
+        <div class="tip"><b>不規則 (tú)：</b><span class="es">ven, di, sal, haz, ten, ve, pon, sé.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ B1 ============ -->
+  <section class="level" id="B1">
+    <div class="level-head">
+      <span class="badge B1">B1</span>
+      <h2>中級</h2>
+    </div>
+    <p class="level-desc">能處理旅行情境、表達意見、假設與情緒。重點：虛擬式入門、條件式、命令式（否定）、複合時態、連接詞與從句。</p>
+
+    <div class="card" data-level="B1">
+      <div class="card-head"><span class="tag">B1</span><h3>現在虛擬式 <span class="es-title">Presente de subjuntivo</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>表達願望、情緒、懷疑、建議、可能性，常在 <span class="es">que</span> 引導的從句中。</p>
+        <table>
+          <tr><th>人稱</th><th>hablar</th><th>comer</th><th>vivir</th></tr>
+          <tr><td>yo</td><td class="es">hable</td><td class="es">coma</td><td class="es">viva</td></tr>
+          <tr><td>tú</td><td class="es">hables</td><td class="es">comas</td><td class="es">vivas</td></tr>
+          <tr><td>él/ella</td><td class="es">hable</td><td class="es">coma</td><td class="es">viva</td></tr>
+          <tr><td>nosotros</td><td class="es">hablemos</td><td class="es">comamos</td><td class="es">vivamos</td></tr>
+          <tr><td>ellos</td><td class="es">hablen</td><td class="es">coman</td><td class="es">vivan</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">Espero que tengas un buen día.</span> <span class="zh">希望你有美好的一天。</span></li>
+          <li><span class="es">Quiero que vengas.</span> <span class="zh">我希望你來。</span></li>
+          <li><span class="es">No creo que sea verdad.</span> <span class="zh">我不認為這是真的。</span></li>
+        </ul>
+        <div class="tip"><b>觸發詞：</b><span class="es">querer que, esperar que, es importante que, ojalá, para que, cuando（指未來）.</span></div>
+      </div>
+    </div>
+
+    <div class="card" data-level="B1">
+      <div class="card-head"><span class="tag">B1</span><h3>否定命令式 <span class="es-title">Imperativo negativo</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>用虛擬式形式構成「不要做某事」。</p>
+        <ul class="examples">
+          <li><span class="es">No hables tan rápido.</span> <span class="zh">別說那麼快。</span></li>
+          <li><span class="es">No comas eso.</span> <span class="zh">別吃那個。</span></li>
+          <li><span class="es">No se preocupe.</span> <span class="zh">別擔心。（usted）</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" data-level="B1">
+      <div class="card-head"><span class="tag">B1</span><h3>條件式 <span class="es-title">Condicional simple</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>表禮貌請求、假設、給建議。原形 + 字尾 -ía...</p>
+        <table>
+          <tr><th>人稱</th><th>hablar</th></tr>
+          <tr><td>yo / tú / él</td><td class="es">hablaría, hablarías, hablaría</td></tr>
+          <tr><td>nos / vos / ellos</td><td class="es">hablaríamos, hablaríais, hablarían</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">Me gustaría un café.</span> <span class="zh">我想要一杯咖啡。（禮貌）</span></li>
+          <li><span class="es">Yo que tú, estudiaría más.</span> <span class="zh">如果我是你，我會多念書。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" data-level="B1">
+      <div class="card-head"><span class="tag">B1</span><h3>條件句（第一型）<span class="es-title">Si + presente</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>真實／可能的條件。<span class="es">Si + 現在式, 未來式/命令式</span>。</p>
+        <ul class="examples">
+          <li><span class="es">Si llueve, no saldré.</span> <span class="zh">如果下雨，我就不出門。</span></li>
+          <li><span class="es">Si tienes tiempo, llámame.</span> <span class="zh">如果你有空，打給我。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" data-level="B1">
+      <div class="card-head"><span class="tag">B1</span><h3>過去完成式 <span class="es-title">Pluscuamperfecto</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong><span class="es">había + 過去分詞</span>，表「過去的過去」。</p>
+        <ul class="examples">
+          <li><span class="es">Cuando llegué, ya habían cenado.</span> <span class="zh">我到的時候，他們已經吃過晚餐了。</span></li>
+          <li><span class="es">Nunca había visto algo así.</span> <span class="zh">我從沒見過這樣的東西。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" data-level="B1">
+      <div class="card-head"><span class="tag">B1</span><h3>POR 與 PARA <span class="es-title">Por / Para</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <table>
+          <tr><th>POR（原因、過程、交換）</th><th>PARA（目的、對象、期限）</th></tr>
+          <tr><td class="es">Gracias por tu ayuda.</td><td class="es">Estudio para aprender.</td></tr>
+          <tr><td class="es">Paso por el parque.</td><td class="es">Es para ti.</td></tr>
+          <tr><td class="es">10 euros por el libro.</td><td class="es">Para mañana.</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">Lo hago por amor, para ti.</span> <span class="zh">我為了愛而做，為你而做。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" data-level="B1">
+      <div class="card-head"><span class="tag">B1</span><h3>關係從句 <span class="es-title">Oraciones de relativo</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>用 <span class="es">que, quien, donde, cuyo</span> 連接從句。</p>
+        <ul class="examples">
+          <li><span class="es">El hombre que vino es mi tío.</span> <span class="zh">來的那個人是我叔叔。</span></li>
+          <li><span class="es">La ciudad donde nací es pequeña.</span> <span class="zh">我出生的城市很小。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" data-level="B1">
+      <div class="card-head"><span class="tag">B1</span><h3>連接詞與論述標記 <span class="es-title">Conectores</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <table>
+          <tr><td class="es">porque 因為</td><td class="es">por eso 所以</td><td class="es">aunque 雖然</td></tr>
+          <tr><td class="es">sin embargo 然而</td><td class="es">además 此外</td><td class="es">por lo tanto 因此</td></tr>
+          <tr><td class="es">en primer lugar 首先</td><td class="es">finalmente 最後</td><td class="es">es decir 也就是說</td></tr>
+        </table>
+        <ul class="examples">
+          <li><span class="es">No fui porque estaba enfermo.</span> <span class="zh">我沒去，因為我生病了。</span></li>
+          <li><span class="es">Aunque llueve, voy a salir.</span> <span class="zh">雖然下雨，我還是要出門。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" data-level="B1">
+      <div class="card-head"><span class="tag">B1</span><h3>被動與無人稱 SE <span class="es-title">Se pasiva / impersonal</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <ul class="examples">
+          <li><span class="es">Se habla español aquí.</span> <span class="zh">這裡說西班牙語。</span></li>
+          <li><span class="es">Se venden coches.</span> <span class="zh">出售汽車（被動）。</span></li>
+          <li><span class="es">¿Cómo se dice "love" en español?</span> <span class="zh">"love" 西語怎麼說？</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    西班牙語文法總表 A1–B1 · 依 CEFR 歐洲共同語言參考標準分類 · ¡Buena suerte con tu español! 🇪🇸
+  </footer>
+</div>
+
+<script>
+  // 展開／收合卡片
+  document.querySelectorAll('.card-head').forEach(h=>{
+    h.addEventListener('click',()=>h.parentElement.classList.toggle('open'));
+  });
+
+  const cards=[...document.querySelectorAll('.card')];
+  const sections=[...document.querySelectorAll('section.level')];
+  const countEl=document.getElementById('count');
+  let currentFilter='all';
+  let currentSearch='';
+
+  function apply(){
+    let visible=0;
+    cards.forEach(c=>{
+      const matchLevel = currentFilter==='all' || c.dataset.level===currentFilter;
+      const text=c.textContent.toLowerCase();
+      const matchSearch = currentSearch==='' || text.includes(currentSearch);
+      const show = matchLevel && matchSearch;
+      c.classList.toggle('hidden',!show);
+      if(show) visible++;
+    });
+    // 隱藏沒有可見卡片的整段
+    sections.forEach(s=>{
+      const any=[...s.querySelectorAll('.card')].some(c=>!c.classList.contains('hidden'));
+      s.classList.toggle('hidden',!any);
+    });
+    countEl.textContent='顯示 '+visible+' 個文法主題';
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      currentFilter=b.dataset.filter;
+      apply();
+    });
+  });
+
+  document.getElementById('search').addEventListener('input',e=>{
+    currentSearch=e.target.value.toLowerCase().trim();
+    apply();
+  });
+
+  apply();
+</script>
+</body>
+</html>

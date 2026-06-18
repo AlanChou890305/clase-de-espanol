@@ -1,0 +1,6 @@
+# 課本 PDF（版權教材，不公開）
+*.pdf
+libros/
+
+# macOS
+.DS_Store
