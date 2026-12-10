@@ -17,6 +17,10 @@
     --a2bg:#e3f2fd;
     --b1:#c62828;
     --b1bg:#fdecea;
+    --b2:#ef6c00;
+    --b2bg:#fff3e0;
+    --v:#6a1b9a;
+    --vbg:#f3e5f5;
     --accent:#b8442b;
     --shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.04);
   }
@@ -139,6 +143,33 @@
   }
   .tip b{color:#a16207;}
 
+  /* 動詞變化專區 */
+  .badge.B2{background:var(--b2);}
+  .card[data-level="B2"]{border-left-color:var(--b2);}
+  .card[data-level="B2"] .tag{background:var(--b2bg);color:var(--b2);}
+  .lv{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:6px;white-space:nowrap;}
+  .lv.A1{background:var(--a1bg);color:var(--a1);} .lv.A2{background:var(--a2bg);color:var(--a2);}
+  .lv.B1{background:var(--b1bg);color:var(--b1);} .lv.B2{background:var(--b2bg);color:var(--b2);}
+  .badge.V{background:var(--v);}
+  .card[data-level="V"]{border-left-color:var(--v);}
+  .card[data-level="V"] .tag{background:var(--vbg);color:var(--v);}
+  .tbl-scroll{overflow-x:auto;}
+  .tbl-scroll table{min-width:620px;}
+  .chip{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;}
+  .m-ind{background:#1565c0;} .m-sub{background:#7b1fa2;} .m-imp{background:#e65100;} .m-non{background:#6d6a64;}
+  tr.mood td{font-size:.88rem;}
+  tr.bg-ind td{background:#e3f2fd;} tr.bg-sub td{background:#f3e5f5;} tr.bg-imp td{background:#fff3e0;} tr.bg-non td{background:#eeeeee;}
+  td small,.small{color:var(--muted);font-size:.8rem;font-weight:400;}
+  .irr{color:#c62828;font-weight:700;}
+  .conj-ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:16px 0 6px;font-size:.9rem;}
+  .conj-ctl select{font-size:1rem;padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-family:inherit;background:var(--card);}
+  .conj-meta{margin:8px 0;font-size:.92rem;}
+  .conj-meta span{margin-right:18px;}
+  .quiz td.ans:not(.show){color:transparent;background:#ececec;cursor:pointer;user-select:none;}
+  .quiz td.ans:not(.show) *{color:transparent;}
+  .quiz td.ans{cursor:pointer;}
+  .mini{width:auto;}
+
   .hidden{display:none!important;}
   footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 20px;}
   .count{font-size:.82rem;color:var(--muted);margin-top:4px;}
@@ -148,7 +179,7 @@
 <header>
   <h1>西班牙語文法總表 · A1–B1</h1>
   <div class="es">Cuadro de Gramática Española</div>
-  <p>涵蓋從零基礎到中級（B1）的核心文法重點，依 CEFR 等級分類，每個主題附用法說明、變化表與雙語例句。點擊卡片展開內容。</p>
+  <p>涵蓋從零基礎到中級（B1）的核心文法重點，依 CEFR 等級分類，每個主題附用法說明、變化表與雙語例句。點擊卡片展開內容。最上方另有「動詞變化 · 名稱速查」專區（含 B2 時態）。</p>
 </header>
 
 <div class="wrap">
@@ -158,15 +189,193 @@
     <button class="filter-btn" data-filter="A1">A1</button>
     <button class="filter-btn" data-filter="A2">A2</button>
     <button class="filter-btn" data-filter="B1">B1</button>
-    <input type="text" class="search" id="search" placeholder="搜尋主題… (例：subjuntivo, 過去式)">
+    <button class="filter-btn" data-filter="B2">B2</button>
+    <button class="filter-btn" data-filter="V">動詞變化（含B2）</button>
+    <input type="text" class="search" id="search" placeholder="搜尋… (例：subjuntivo, indefinido, 過去式)">
   </div>
   <div class="count" id="count"></div>
 
   <div class="level-nav">
+    <a href="#V" style="background:var(--vbg);color:var(--v);">動詞變化 · 名稱速查</a>
     <a href="#A1" style="background:var(--a1bg);color:var(--a1);">A1 基礎</a>
     <a href="#A2" style="background:var(--a2bg);color:var(--a2);">A2 初級</a>
     <a href="#B1" style="background:var(--b1bg);color:var(--b1);">B1 中級</a>
+    <a href="#B2" style="background:var(--b2bg);color:var(--b2);">B2 中高級</a>
   </div>
+
+  <!-- ============ 動詞變化 ============ -->
+  <section class="level" id="V">
+    <div class="level-head">
+      <span class="badge V">動詞</span>
+      <h2>動詞變化 · 名稱速查</h2>
+    </div>
+    <p class="level-desc">專門解決「聽到時態名稱，不知道是哪一個變化」。先看名稱怎麼拆，再用總表對照別名與例子，最後用查詢器背變位。涵蓋 A1 到 B2。</p>
+
+    <div class="card open" data-level="V">
+      <div class="card-head"><span class="tag">動詞</span><h3>先搞懂名稱怎麼拆 <span class="es-title">Cómo leer el nombre de un tiempo</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>重點：</strong>每個時態名稱都是「語氣 + 時間 + 修飾字」拼出來的。名字很長，但零件只有十幾個，記零件比記整串名稱容易。</p>
+        <div class="tbl-scroll"><table>
+          <tr><th>層</th><th>零件</th><th>意思</th><th>怎麼記</th></tr>
+          <tr><td rowspan="3"><b>① 語氣</b><br><span class="small">Modo</span></td><td class="es">Indicativo</td><td>陳述事實、確定的事</td><td>indicar＝指出 → 「指出事實」</td></tr>
+          <tr><td class="es">Subjuntivo</td><td>主觀：願望、情緒、懷疑、還沒成真的事</td><td>常出現在 <span class="es">que</span> 後面的從屬子句。一句話：「心裡想的，不是已經發生的」</td></tr>
+          <tr><td class="es">Imperativo</td><td>命令、請求</td><td>imperar＝下命令</td></tr>
+          <tr><td rowspan="4"><b>② 時間</b><br><span class="small">Tiempo</span></td><td class="es">Presente</td><td>現在</td><td></td></tr>
+          <tr><td class="es">Pretérito</td><td>過去</td><td>praeter＝經過。看到 pretérito 就是「過去」</td></tr>
+          <tr><td class="es">Futuro</td><td>未來</td><td></td></tr>
+          <tr><td class="es">Condicional</td><td>「會…」（would）</td><td>condición＝條件</td></tr>
+          <tr><td rowspan="4"><b>③ 修飾字</b></td><td class="es">simple / compuesto</td><td>單詞變化 / 複合（<span class="es">haber ＋ 過去分詞</span>）</td><td>compuesto＝兩個字拼起來</td></tr>
+          <tr><td class="es">perfecto</td><td>完成（已經做完）</td><td>通常指 <span class="es">haber ＋ 分詞</span></td></tr>
+          <tr><td class="es">imperfecto</td><td>未完成（持續、習慣、背景）</td><td>im- 是否定字首：不是「做完」的那一點，是拉長的一條線</td></tr>
+          <tr><td class="es">pluscuamperfecto</td><td>比完成更早 → 過去的過去</td><td>plus quam perfecto＝「比完成還更多」</td></tr>
+        </table></div>
+        <ul class="examples">
+          <li><span class="es">Pretérito pluscuamperfecto de subjuntivo</span> ＝ 過去（Pretérito）＋ 比完成更早（pluscuamperfecto）＋ 主觀（subjuntivo） → <span class="es">hubiera hablado</span></li>
+          <li><span class="es">Condicional compuesto</span> ＝ 「會…」（Condicional）＋ 複合（compuesto） → <span class="es">habría hablado</span>（本來會說）</li>
+        </ul>
+        <div class="tip"><b>最好用的記法：</b>Indefinido＝<b>點</b>（一個已經結束的點：<span class="es">hablé</span>）；Imperfecto＝<b>線</b>（拉長的背景、習慣：<span class="es">hablaba</span>）。</div>
+        <div class="tip"><b>「perfecto」的陷阱：</b>課本（ELE）說「el perfecto」通常是 <span class="es">he hablado</span>；RAE 則把 <span class="es">hablé</span> 叫「pretérito perfecto simple」。所以聽到單獨的 perfecto，先想 <span class="es">he hablado</span>；聽到 indefinido，想 <span class="es">hablé</span>。不確定時，問對方「¿con haber?」（有 haber 嗎）就能分辨。</div>
+      </div>
+    </div>
+
+    <div class="card open" data-level="V">
+      <div class="card-head"><span class="tag">動詞</span><h3>全部時態總表（含別名）<span class="es-title">Cuadro de los tiempos verbales</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>聽到老師或課本說某個名稱，在「別名」欄找到它，就知道是哪一個變化。例子都用 <span class="es">hablar</span>（yo 形）。</p>
+        <div class="tbl-scroll"><table>
+          <tr><th>名稱</th><th>等級</th><th>別名（聽到這些也是它）</th><th>中文</th><th>例（hablar）</th><th>什麼時候用</th></tr>
+
+          <tr class="mood bg-ind"><td colspan="6"><span class="chip m-ind">Indicativo 陳述事實</span> <span class="small">&nbsp;說「是什麼、發生了什麼」</span></td></tr>
+          <tr><td class="es"><b>Presente</b></td><td><span class="lv A1">A1</span></td><td class="es">presente de indicativo</td><td>現在式</td><td class="es">hablo</td><td>現在、習慣、普遍事實。<span class="es">Hablo español.</span></td></tr>
+          <tr><td class="es"><b>Pretérito perfecto</b></td><td><span class="lv A2">A2</span></td><td class="es">perfecto compuesto, antepresente, <i>el perfecto</i></td><td>現在完成</td><td class="es">he hablado</td><td>和「現在」還連著的時段：hoy、esta semana、ya、nunca。<span class="es">Hoy he hablado con ella.</span></td></tr>
+          <tr><td class="es"><b>Pretérito indefinido</b></td><td><span class="lv A2">A2</span></td><td class="es">pretérito perfecto simple, pretérito, <i>el indefinido</i></td><td>點過去</td><td class="es">hablé</td><td>已經結束、有明確時間點的事：ayer、el año pasado、en 2020。<span class="es">Ayer hablé con ella.</span></td></tr>
+          <tr><td class="es"><b>Pretérito imperfecto</b></td><td><span class="lv A2">A2</span></td><td class="es">copretérito, <i>el imperfecto</i></td><td>線過去</td><td class="es">hablaba</td><td>過去的習慣、背景、描述、同時進行。<span class="es">De niño hablaba mucho.</span></td></tr>
+          <tr><td class="es"><b>Pretérito pluscuamperfecto</b></td><td><span class="lv B1">B1</span></td><td class="es">antecopretérito, <i>el pluscuamperfecto</i></td><td>過去完成</td><td class="es">había hablado</td><td>比另一個過去事件更早。<span class="es">Ya había hablado cuando llegaste.</span></td></tr>
+          <tr><td class="es"><b>Futuro simple</b></td><td><span class="lv A2">A2</span></td><td class="es">futuro imperfecto, futuro</td><td>未來式</td><td class="es">hablaré</td><td>未來、對現在的推測。<span class="es">Mañana hablaré con él.</span></td></tr>
+          <tr><td class="es"><b>Futuro perfecto</b></td><td><span class="lv B2">B2</span></td><td class="es">futuro compuesto, antefuturo</td><td>未來完成</td><td class="es">habré hablado</td><td>到某個未來時間點「已經…了」，或推測過去。<span class="es">Para el lunes habré terminado.</span></td></tr>
+          <tr><td class="es"><b>Condicional simple</b></td><td><span class="lv B1">B1</span></td><td class="es">potencial simple, pospretérito</td><td>條件式</td><td class="es">hablaría</td><td>禮貌請求、建議、假設的結果。<span class="es">Me gustaría hablar contigo.</span></td></tr>
+          <tr><td class="es"><b>Condicional compuesto</b></td><td><span class="lv B2">B2</span></td><td class="es">condicional perfecto, potencial compuesto, antepospretérito</td><td>條件完成</td><td class="es">habría hablado</td><td>「本來會…」：過去沒發生的假設。<span class="es">Habría hablado, pero no pude.</span></td></tr>
+
+          <tr class="mood bg-sub"><td colspan="6"><span class="chip m-sub">Subjuntivo 主觀 / 虛擬</span> <span class="small">&nbsp;願望、情緒、懷疑、尚未成真。常在 que 之後</span></td></tr>
+          <tr><td class="es"><b>Presente de subjuntivo</b></td><td><span class="lv B1">B1</span></td><td class="es">presente subjuntivo</td><td>現在虛擬</td><td class="es">hable</td><td>現在／未來的願望、建議、懷疑。<span class="es">Espero que vengas.</span></td></tr>
+          <tr><td class="es"><b>Pretérito perfecto de subjuntivo</b></td><td><span class="lv B2">B2</span></td><td class="es">perfecto de subjuntivo</td><td>完成虛擬</td><td class="es">haya hablado</td><td>虛擬語氣裡「已經完成」的事。<span class="es">Espero que hayas dormido bien.</span></td></tr>
+          <tr><td class="es"><b>Pretérito imperfecto de subjuntivo</b></td><td><span class="lv B2">B2</span></td><td class="es">imperfecto de subjuntivo, 「-ra / -se」</td><td>過去虛擬</td><td class="es">hablara <span class="small">/ hablase</span></td><td>主句是過去時；或「現在不太可能」的假設。<span class="es">Quería que vinieras. Si tuviera tiempo, viajaría.</span></td></tr>
+          <tr><td class="es"><b>Pretérito pluscuamperfecto de subjuntivo</b></td><td><span class="lv B2">B2</span></td><td class="es">pluscuamperfecto de subjuntivo</td><td>過去完成虛擬</td><td class="es">hubiera hablado <span class="small">/ hubiese hablado</span></td><td>過去沒發生的假設、遺憾。<span class="es">Si hubiera sabido, habría venido.</span></td></tr>
+
+          <tr class="mood bg-imp"><td colspan="6"><span class="chip m-imp">Imperativo 命令</span></td></tr>
+          <tr><td class="es"><b>Imperativo afirmativo</b></td><td><span class="lv A2">A2</span></td><td class="es">imperativo</td><td>肯定命令</td><td class="es">habla (tú)<br>hable (usted)<br>hablad (vosotros)</td><td>叫人「做」某事。<span class="es">¡Habla más despacio!</span></td></tr>
+          <tr><td class="es"><b>Imperativo negativo</b></td><td><span class="lv B1">B1</span></td><td class="es">no + subjuntivo</td><td>否定命令</td><td class="es">no hables</td><td>叫人「不要做」，形態就是現在虛擬式。<span class="es">No hables tan rápido.</span></td></tr>
+
+          <tr class="mood bg-non"><td colspan="6"><span class="chip m-non">Formas no personales</span> <span class="small">&nbsp;不隨人稱變化</span></td></tr>
+          <tr><td class="es"><b>Infinitivo</b></td><td><span class="lv A1">A1</span></td><td></td><td>原形</td><td class="es">hablar</td><td>字典形、動詞後接動詞。</td></tr>
+          <tr><td class="es"><b>Gerundio</b></td><td><span class="lv A2">A2</span></td><td></td><td>動名詞（-ando / -iendo）</td><td class="es">hablando</td><td><span class="es">estar + gerundio</span>：正在做。</td></tr>
+          <tr><td class="es"><b>Participio</b></td><td><span class="lv A2">A2</span></td><td></td><td>過去分詞（-ado / -ido）</td><td class="es">hablado</td><td><span class="es">haber + participio</span>：所有複合時態的第二個字。</td></tr>
+        </table></div>
+        <div class="tip"><b>分辨「像但不同」的三對：</b><br>
+          <span class="es">hablé</span>（點過去）vs <span class="es">hablaba</span>（線過去）vs <span class="es">he hablado</span>（現在完成）<br>
+          <span class="es">hablaré</span>（未來）vs <span class="es">hablaría</span>（條件式「會」）<br>
+          <span class="es">hable</span>（現在虛擬）vs <span class="es">hablara</span>（過去虛擬）</div>
+      </div>
+    </div>
+
+    <div class="card open" data-level="V">
+      <div class="card-head"><span class="tag">動詞</span><h3>動詞變位查詢器（含自我測驗） <span class="es-title">Conjugador</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>選一個動詞，看全部時態的 6 個人稱。<span class="irr">紅字</span> = 和規則變化不一樣的地方，這些才是要背的。</p>
+        <div class="conj-ctl">
+          <label>動詞：<select id="verbSel"></select></label>
+          <label><input type="checkbox" id="quizToggle"> 自我測驗模式（答案遮住，點格子才顯示）</label>
+        </div>
+        <div id="conjOut"></div>
+        <div class="tip"><b>-se 形式：</b>過去虛擬式還有一組 -se（<span class="es">hablase, hablases…</span>），意思完全相同，把 -ra 換成 -se 即可，西班牙書寫較常見。</div>
+      </div>
+    </div>
+
+    <div class="card" data-level="V">
+      <div class="card-head"><span class="tag">動詞</span><h3>複合時態：只要看 haber <span class="es-title">Tiempos compuestos</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>用法：</strong>複合時態＝ <span class="es">haber ＋ 過去分詞</span>。分詞永遠不變（不分性數），haber 和分詞中間不能插字。時態名稱由 haber 的時態決定。</p>
+        <div class="tbl-scroll"><table>
+          <tr><th>haber 長這樣</th><th>haber 的時態</th><th>複合時態名稱</th><th>例</th></tr>
+          <tr><td class="es">he, has, ha…</td><td>現在式</td><td class="es">Pretérito perfecto</td><td class="es">he hablado</td></tr>
+          <tr><td class="es">había, habías…</td><td>未完成過去</td><td class="es">Pluscuamperfecto</td><td class="es">había hablado</td></tr>
+          <tr><td class="es">habré, habrás…</td><td>未來式</td><td class="es">Futuro perfecto</td><td class="es">habré hablado</td></tr>
+          <tr><td class="es">habría, habrías…</td><td>條件式</td><td class="es">Condicional compuesto</td><td class="es">habría hablado</td></tr>
+          <tr><td class="es">haya, hayas…</td><td>現在虛擬</td><td class="es">Pretérito perfecto de subjuntivo</td><td class="es">haya hablado</td></tr>
+          <tr><td class="es">hubiera, hubieras…</td><td>過去虛擬</td><td class="es">Pluscuamperfecto de subjuntivo</td><td class="es">hubiera hablado</td></tr>
+        </table></div>
+        <p class="use"><strong>haber 變位（整張要背）：</strong></p>
+        <div class="tbl-scroll"><table>
+          <tr><th>人稱</th><th>現在</th><th>未完成過去</th><th>未來</th><th>條件</th><th>現在虛擬</th><th>過去虛擬</th></tr>
+          <tr><td>yo</td><td class="es">he</td><td class="es">había</td><td class="es">habré</td><td class="es">habría</td><td class="es">haya</td><td class="es">hubiera</td></tr>
+          <tr><td>tú</td><td class="es">has</td><td class="es">habías</td><td class="es">habrás</td><td class="es">habrías</td><td class="es">hayas</td><td class="es">hubieras</td></tr>
+          <tr><td>él/ella</td><td class="es">ha</td><td class="es">había</td><td class="es">habrá</td><td class="es">habría</td><td class="es">haya</td><td class="es">hubiera</td></tr>
+          <tr><td>nosotros</td><td class="es">hemos</td><td class="es">habíamos</td><td class="es">habremos</td><td class="es">habríamos</td><td class="es">hayamos</td><td class="es">hubiéramos</td></tr>
+          <tr><td>vosotros</td><td class="es">habéis</td><td class="es">habíais</td><td class="es">habréis</td><td class="es">habríais</td><td class="es">hayáis</td><td class="es">hubierais</td></tr>
+          <tr><td>ellos</td><td class="es">han</td><td class="es">habían</td><td class="es">habrán</td><td class="es">habrían</td><td class="es">hayan</td><td class="es">hubieran</td></tr>
+        </table></div>
+        <div class="tip"><b>不規則過去分詞：</b><span class="es">abrir→abierto, cubrir→cubierto, decir→dicho, escribir→escrito, hacer→hecho, morir→muerto, poner→puesto, resolver→resuelto, romper→roto, ver→visto, volver→vuelto</span>（衍生動詞同樣：<span class="es">describir→descrito, devolver→devuelto, componer→compuesto</span>）。</div>
+      </div>
+    </div>
+
+    <div class="card" data-level="V">
+      <div class="card-head"><span class="tag">動詞</span><h3>快速記法：不規則是「推」出來的 <span class="es-title">Cómo derivar las formas</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>重點：</strong>很多變化不用單獨背，從另一個你已經會的形式推出來。</p>
+        <div class="tbl-scroll"><table>
+          <tr><th>要變的</th><th>從哪裡開始</th><th>怎麼做</th><th>例</th></tr>
+          <tr><td><b>現在虛擬式</b></td><td>現在式 <span class="es">yo</span> 形</td><td>去掉 -o，再「反轉母音」：-ar 動詞加 <span class="es">-e</span>，-er/-ir 動詞加 <span class="es">-a</span></td><td class="es">tengo → tenga, tengas…<br>hablo → hable<br>como → coma</td></tr>
+          <tr><td><b>過去虛擬式</b></td><td>點過去 <span class="es">ellos</span> 形</td><td>去掉 <span class="es">-ron</span>，加 <span class="es">-ra, -ras, -ra, -ramos, -rais, -ran</span>（nosotros 要補重音）</td><td class="es">tuvieron → tuviera, tuvieras…, tuviéramos<br>dijeron → dijera</td></tr>
+          <tr><td><b>未來式</b></td><td>原形</td><td>原形 ＋ <span class="es">-é, -ás, -á, -emos, -éis, -án</span>（三類共用）</td><td class="es">hablar → hablaré<br>vivir → viviré</td></tr>
+          <tr><td><b>條件式</b></td><td>原形（和未來式同一個字根）</td><td>原形 ＋ <span class="es">-ía, -ías, -ía, -íamos, -íais, -ían</span></td><td class="es">hablar → hablaría</td></tr>
+          <tr><td><b>否定命令</b></td><td>現在虛擬式 <span class="es">tú</span> 形</td><td>前面加 <span class="es">no</span></td><td class="es">hables → no hables</td></tr>
+          <tr><td><b>肯定命令</b></td><td>現在式 <span class="es">él</span> 形（tú）／虛擬式（usted…）</td><td>tú ＝ él 形；usted、nosotros、ustedes ＝ 虛擬式；vosotros ＝ 原形去 r 加 d</td><td class="es">habla / hable / hablemos / hablad / hablen</td></tr>
+        </table></div>
+        <div class="tip"><b>未來式與條件式的不規則字根（只有 12 個，兩個時態共用）：</b><br>
+          去掉 e：<span class="es">poder→podr-, querer→querr-, saber→sabr-, haber→habr-, caber→cabr-</span><br>
+          母音換成 d：<span class="es">tener→tendr-, venir→vendr-, poner→pondr-, salir→saldr-, valer→valdr-</span><br>
+          特殊：<span class="es">decir→dir-, hacer→har-</span></div>
+        <div class="tip"><b>虛擬式現在式不是從 yo 推出來的只有 6 個：</b><span class="es">dar→dé, estar→esté, ir→vaya, saber→sepa, ser→sea, haber→haya</span>。</div>
+      </div>
+    </div>
+
+    <div class="card" data-level="V">
+      <div class="card-head"><span class="tag">動詞</span><h3>現在式的不規則類型 <span class="es-title">Presente irregular</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>重點：</strong>現在式不規則動詞可以分成幾種「型」，背型比背單字快。</p>
+        <div class="tbl-scroll"><table>
+          <tr><th>類型</th><th>規律</th><th>動詞</th></tr>
+          <tr><td><b>e → ie</b>（靴子）</td><td>yo, tú, él, ellos 變；nosotros, vosotros 不變</td><td class="es">querer (quiero), pensar, empezar, preferir, entender, cerrar, sentir</td></tr>
+          <tr><td><b>o → ue</b>（靴子）</td><td>同上</td><td class="es">poder (puedo), volver, dormir, encontrar, recordar, costar, mover</td></tr>
+          <tr><td><b>u → ue</b></td><td>只有一個動詞</td><td class="es">jugar (juego)</td></tr>
+          <tr><td><b>e → i</b>（-ir 動詞）</td><td>yo, tú, él, ellos 變</td><td class="es">pedir (pido), seguir, servir, repetir, decir (digo)</td></tr>
+          <tr><td><b>yo 形 -go</b></td><td>只有 yo 不規則，其他人稱規則（或另有靴子）</td><td class="es">tener (tengo), venir, poner, salir, hacer, decir, traer, oír, caer, valer</td></tr>
+          <tr><td><b>yo 形 -zco</b></td><td>只有 yo 變，-cer / -cir 結尾</td><td class="es">conocer (conozco), parecer, conducir, traducir, ofrecer, agradecer</td></tr>
+          <tr><td><b>yo 形特殊</b></td><td>各自記</td><td class="es">saber (sé), dar (doy), ver (veo), estar (estoy), ir (voy), ser (soy), haber (he)</td></tr>
+        </table></div>
+        <div class="tip"><b>注意：</b>yo 形不規則的動詞，現在虛擬式整組都會跟著變（<span class="es">tengo → tenga, tengas, tenga, tengamos, tengáis, tengan</span>），所以把 yo 形背好很划算。</div>
+      </div>
+    </div>
+
+    <div class="card" data-level="V">
+      <div class="card-head"><span class="tag">動詞</span><h3>點過去的不規則分組 <span class="es-title">Indefinido irregular</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>重點：</strong>點過去不規則的動詞，字尾都一樣、而且<b>沒有重音</b>：<span class="es">-e, -iste, -o, -imos, -isteis, -ieron</span>。只要記每個動詞的字根。</p>
+        <div class="tbl-scroll"><table>
+          <tr><th>組</th><th>字根</th><th>例（yo 形）</th></tr>
+          <tr><td><b>u 組</b></td><td class="es">estar→estuv-, tener→tuv-, poder→pud-, poner→pus-, saber→sup-, haber→hub-, caber→cup-</td><td class="es">estuve, tuve, pude, puse, supe</td></tr>
+          <tr><td><b>i 組</b></td><td class="es">hacer→hic-, querer→quis-, venir→vin-</td><td class="es">hice (él: <b>hizo</b>), quise, vine</td></tr>
+          <tr><td><b>j 組</b></td><td class="es">decir→dij-, traer→traj-, conducir→conduj-, traducir→traduj-</td><td class="es">dije, traje；ellos 字尾是 <b>-eron</b>（dijeron）</td></tr>
+          <tr><td><b>完全不規則</b></td><td class="es">ser / ir → fui；dar → di；ver → vi</td><td class="es">fui, fuiste, fue, fuimos, fuisteis, fueron（ser 和 ir 完全一樣，靠語境分辨）</td></tr>
+          <tr><td><b>-ir 靴子</b></td><td>只有 él 和 ellos 變：e→i、o→u</td><td class="es">pedir → pidió, pidieron<br>dormir → durmió, durmieron<br>sentir → sintió</td></tr>
+          <tr><td><b>-yó</b></td><td>母音之間的 i 變 y（él, ellos）</td><td class="es">leer → leyó, leyeron<br>creer, caer, oír, construir</td></tr>
+          <tr><td><b>yo 形拼字</b></td><td>-car, -gar, -zar 結尾，yo 形改拼字</td><td class="es">buscar → busqué<br>llegar → llegué<br>empezar → empecé</td></tr>
+        </table></div>
+      </div>
+    </div>
+
+
+  </section>
 
   <!-- ============ A1 ============ -->
   <section class="level" id="A1">
@@ -636,6 +845,58 @@
     </div>
   </section>
 
+  <!-- ============ B2 ============ -->
+  <section class="level" id="B2">
+    <div class="level-head">
+      <span class="badge B2">B2</span>
+      <h2>中高級</h2>
+    </div>
+    <p class="level-desc">能處理抽象話題、表達假設與遺憾、精準區分語氣。重點：虛擬式的選擇與時態配合、條件句三型、完成類複合時態。其他 B2 時態（未來完成、條件完成、完成虛擬、過去虛擬）見上方「動詞變化」專區。</p>
+
+    <div class="card" data-level="B2">
+      <div class="card-head"><span class="tag">B2</span><h3>什麼時候用虛擬式（判斷表） <span class="es-title">Indicativo vs. Subjuntivo</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>一句話判斷：</strong>說話者把它當「事實」→ Indicativo；當「願望、情緒、懷疑、還沒發生」→ Subjuntivo。</p>
+        <div class="tbl-scroll"><table>
+          <tr><th>情境</th><th>觸發詞</th><th>例</th></tr>
+          <tr><td>願望、希望、要求</td><td class="es">querer que, esperar que, ojalá (que), pedir que, aconsejar que</td><td class="es">Quiero que vengas.</td></tr>
+          <tr><td>情緒、評價</td><td class="es">me alegra que, es una pena que, es importante que, me molesta que</td><td class="es">Me alegra que estés aquí.</td></tr>
+          <tr><td>懷疑、否定、可能性</td><td class="es">no creo que, dudo que, es posible que, no es verdad que</td><td class="es">No creo que sea verdad.</td></tr>
+          <tr><td>目的、條件</td><td class="es">para que, a menos que, con tal de que, antes de que, sin que</td><td class="es">Te llamo para que sepas.</td></tr>
+          <tr><td>未來的時間</td><td class="es">cuando, en cuanto, hasta que, después de que（指還沒發生）</td><td class="es">Cuando llegues, llámame.</td></tr>
+          <tr><td>讓步</td><td class="es">aunque（假設、不在乎）</td><td class="es">Aunque llueva, saldré.</td></tr>
+        </table></div>
+        <div class="tip"><b>對比：</b><span class="es">Creo que es verdad</span>（肯定，用事實語氣）vs <span class="es">No creo que sea verdad</span>（否定，用虛擬）；<span class="es">Cuando llego, saludo</span>（習慣，用事實）vs <span class="es">Cuando llegue, saludaré</span>（未來，用虛擬）；<span class="es">Aunque llueve, salgo</span>（已知在下雨）vs <span class="es">Aunque llueva, saldré</span>（就算下雨也一樣）。</div>
+        <div class="tip"><b>主詞相同時不用虛擬：</b><span class="es">Quiero ir</span>（我想去）；主詞不同才用 que：<span class="es">Quiero que vayas</span>（我想要你去）。</div>
+
+        <p class="use"><strong>用哪一個虛擬式時態？看主句的時間：</strong></p>
+        <div class="tbl-scroll"><table>
+          <tr><th>主句的時間</th><th>從句用</th><th>例</th></tr>
+          <tr><td>現在、未來、命令</td><td>現在虛擬（同時／之後）</td><td class="es">Espero que vengas mañana.</td></tr>
+          <tr><td>現在、未來、命令</td><td>完成虛擬（已經完成）</td><td class="es">Espero que hayas llegado bien.</td></tr>
+          <tr><td>過去（indefinido, imperfecto）或條件式</td><td>過去虛擬</td><td class="es">Quería que vinieras. / Me gustaría que vinieras.</td></tr>
+          <tr><td>過去，且從句動作更早完成</td><td>過去完成虛擬</td><td class="es">Esperaba que hubieras llegado.</td></tr>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="card" data-level="B2">
+      <div class="card-head"><span class="tag">B2</span><h3>條件句三型（Si 句） <span class="es-title">Oraciones condicionales con si</span></h3><span class="chevron">▶</span></div>
+      <div class="card-body">
+        <p class="use"><strong>重點：</strong>si 後面的時態決定「有多可能」。三型的搭配固定，直接背成公式。</p>
+        <div class="tbl-scroll"><table>
+          <tr><th>型</th><th>可能性</th><th>si 句</th><th>主句</th><th>例</th></tr>
+          <tr><td><b>第一型</b></td><td>真實、可能</td><td class="es">Si + presente</td><td class="es">futuro / imperativo / presente</td><td class="es">Si llueve, no saldré.</td></tr>
+          <tr><td><b>第二型</b></td><td>現在／未來不太可能</td><td class="es">Si + imperfecto de subjuntivo</td><td class="es">condicional simple</td><td class="es">Si tuviera tiempo, viajaría.</td></tr>
+          <tr><td><b>第三型</b></td><td>過去，不可能改變了</td><td class="es">Si + pluscuamperfecto de subjuntivo</td><td class="es">condicional compuesto</td><td class="es">Si hubiera sabido, habría venido.</td></tr>
+          <tr><td><b>混合型</b></td><td>過去的假設影響現在</td><td class="es">Si + pluscuamperfecto de subjuntivo</td><td class="es">condicional simple</td><td class="es">Si hubiera estudiado más, ahora tendría un mejor trabajo.</td></tr>
+        </table></div>
+        <div class="tip"><b>鐵則：</b>si 後面不接條件式，也不接現在虛擬。條件式只出現在主句。</div>
+        <div class="tip"><b>相關用法：</b><span class="es">Ojalá tuviera más tiempo</span>（希望現在有，但沒有）；<span class="es">Ojalá hubieras venido</span>（可惜你沒來）；<span class="es">Como si fuera…</span>（好像是…，一定用過去虛擬）。</div>
+      </div>
+    </div>
+  </section>
+
   <footer>
     西班牙語文法總表 A1–B1 · 依 CEFR 歐洲共同語言參考標準分類 · ¡Buena suerte con tu español! 🇪🇸
   </footer>
@@ -686,6 +947,149 @@
   });
 
   apply();
+</script>
+
+<script>
+// ===== 動詞變位查詢器 =====
+// 規則動詞由規則產生；不規則動詞只寫「和規則不一樣」的欄位，
+// 查詢器會自動比對規則版本，把不同的地方標成紅字。
+const ACC={a:'á',e:'é',i:'í',o:'ó',u:'ú'};
+const PERS=['yo','tú','él / ella / usted','nosotros','vosotros','ellos / ellas / ustedes'];
+const HABER={
+  pres:['he','has','ha','hemos','habéis','han'],
+  imp:['había','habías','había','habíamos','habíais','habían'],
+  fut:['habré','habrás','habrá','habremos','habréis','habrán'],
+  cond:['habría','habrías','habría','habríamos','habríais','habrían'],
+  sub:['haya','hayas','haya','hayamos','hayáis','hayan'],
+  isub:['hubiera','hubieras','hubiera','hubiéramos','hubierais','hubieran']
+};
+const END={
+  ar:{pres:['o','as','a','amos','áis','an'],pret:['é','aste','ó','amos','asteis','aron'],imp:['aba','abas','aba','ábamos','abais','aban'],sub:['e','es','e','emos','éis','en']},
+  er:{pres:['o','es','e','emos','éis','en'],pret:['í','iste','ió','imos','isteis','ieron'],imp:['ía','ías','ía','íamos','íais','ían'],sub:['a','as','a','amos','áis','an']},
+  ir:{pres:['o','es','e','imos','ís','en'],pret:['í','iste','ió','imos','isteis','ieron'],imp:['ía','ías','ía','íamos','íais','ían'],sub:['a','as','a','amos','áis','an']}
+};
+function regular(inf){
+  const t=inf.slice(-2), s=inf.slice(0,-2), e=END[t];
+  return {
+    pres:e.pres.map(x=>s+x), pret:e.pret.map(x=>s+x), imp:e.imp.map(x=>s+x), sub:e.sub.map(x=>s+x),
+    futStem:inf, part:s+(t==='ar'?'ado':'ido'), ger:s+(t==='ar'?'ando':'iendo')
+  };
+}
+const VERBS=[
+  {inf:'hablar',zh:'說話'},{inf:'comer',zh:'吃'},{inf:'vivir',zh:'住、生活'},
+  {inf:'ser',zh:'是',o:{pres:['soy','eres','es','somos','sois','son'],pret:['fui','fuiste','fue','fuimos','fuisteis','fueron'],imp:['era','eras','era','éramos','erais','eran'],sub:['sea','seas','sea','seamos','seáis','sean'],part:'sido',ger:'siendo',impTu:'sé'}},
+  {inf:'estar',zh:'在、處於',o:{pres:['estoy','estás','está','estamos','estáis','están'],pret:['estuve','estuviste','estuvo','estuvimos','estuvisteis','estuvieron'],sub:['esté','estés','esté','estemos','estéis','estén'],impTu:'está'}},
+  {inf:'ir',zh:'去',o:{pres:['voy','vas','va','vamos','vais','van'],pret:['fui','fuiste','fue','fuimos','fuisteis','fueron'],imp:['iba','ibas','iba','íbamos','ibais','iban'],sub:['vaya','vayas','vaya','vayamos','vayáis','vayan'],part:'ido',ger:'yendo',impTu:'ve',impNos:'vamos'}},
+  {inf:'tener',zh:'有',o:{pres:['tengo','tienes','tiene','tenemos','tenéis','tienen'],pret:['tuve','tuviste','tuvo','tuvimos','tuvisteis','tuvieron'],futStem:'tendr',sub:['tenga','tengas','tenga','tengamos','tengáis','tengan'],impTu:'ten'}},
+  {inf:'hacer',zh:'做',o:{pres:['hago','haces','hace','hacemos','hacéis','hacen'],pret:['hice','hiciste','hizo','hicimos','hicisteis','hicieron'],futStem:'har',sub:['haga','hagas','haga','hagamos','hagáis','hagan'],part:'hecho',impTu:'haz'}},
+  {inf:'poder',zh:'能夠',o:{pres:['puedo','puedes','puede','podemos','podéis','pueden'],pret:['pude','pudiste','pudo','pudimos','pudisteis','pudieron'],futStem:'podr',sub:['pueda','puedas','pueda','podamos','podáis','puedan'],ger:'pudiendo'}},
+  {inf:'querer',zh:'想要、愛',o:{pres:['quiero','quieres','quiere','queremos','queréis','quieren'],pret:['quise','quisiste','quiso','quisimos','quisisteis','quisieron'],futStem:'querr',sub:['quiera','quieras','quiera','queramos','queráis','quieran']}},
+  {inf:'decir',zh:'說、告訴',o:{pres:['digo','dices','dice','decimos','decís','dicen'],pret:['dije','dijiste','dijo','dijimos','dijisteis','dijeron'],futStem:'dir',sub:['diga','digas','diga','digamos','digáis','digan'],part:'dicho',ger:'diciendo',impTu:'di'}},
+  {inf:'venir',zh:'來',o:{pres:['vengo','vienes','viene','venimos','venís','vienen'],pret:['vine','viniste','vino','vinimos','vinisteis','vinieron'],futStem:'vendr',sub:['venga','vengas','venga','vengamos','vengáis','vengan'],ger:'viniendo',impTu:'ven'}},
+  {inf:'saber',zh:'知道、會',o:{pres:['sé','sabes','sabe','sabemos','sabéis','saben'],pret:['supe','supiste','supo','supimos','supisteis','supieron'],futStem:'sabr',sub:['sepa','sepas','sepa','sepamos','sepáis','sepan']}},
+  {inf:'poner',zh:'放',o:{pres:['pongo','pones','pone','ponemos','ponéis','ponen'],pret:['puse','pusiste','puso','pusimos','pusisteis','pusieron'],futStem:'pondr',sub:['ponga','pongas','ponga','pongamos','pongáis','pongan'],part:'puesto',impTu:'pon'}},
+  {inf:'salir',zh:'出去、離開',o:{pres:['salgo','sales','sale','salimos','salís','salen'],futStem:'saldr',sub:['salga','salgas','salga','salgamos','salgáis','salgan'],impTu:'sal'}},
+  {inf:'ver',zh:'看',o:{pres:['veo','ves','ve','vemos','veis','ven'],pret:['vi','viste','vio','vimos','visteis','vieron'],imp:['veía','veías','veía','veíamos','veíais','veían'],sub:['vea','veas','vea','veamos','veáis','vean'],part:'visto',ger:'viendo'}},
+  {inf:'dar',zh:'給',o:{pres:['doy','das','da','damos','dais','dan'],pret:['di','diste','dio','dimos','disteis','dieron'],sub:['dé','des','dé','demos','deis','den']}},
+  {inf:'dormir',zh:'睡覺',o:{pres:['duermo','duermes','duerme','dormimos','dormís','duermen'],pret:['dormí','dormiste','durmió','dormimos','dormisteis','durmieron'],sub:['duerma','duermas','duerma','durmamos','durmáis','duerman'],ger:'durmiendo'}},
+  {inf:'pedir',zh:'要求、點（餐）',o:{pres:['pido','pides','pide','pedimos','pedís','piden'],pret:['pedí','pediste','pidió','pedimos','pedisteis','pidieron'],sub:['pida','pidas','pida','pidamos','pidáis','pidan'],ger:'pidiendo'}},
+  {inf:'conocer',zh:'認識',o:{pres:['conozco','conoces','conoce','conocemos','conocéis','conocen'],sub:['conozca','conozcas','conozca','conozcamos','conozcáis','conozcan']}},
+  {inf:'volver',zh:'回來、再…',o:{pres:['vuelvo','vuelves','vuelve','volvemos','volvéis','vuelven'],sub:['vuelva','vuelvas','vuelva','volvamos','volváis','vuelvan'],part:'vuelto'}}
+];
+const REG_COUNT=3;
+
+function conj(inf,v){
+  const fut=['é','ás','á','emos','éis','án'].map(x=>v.futStem+x);
+  const cond=['ía','ías','ía','íamos','íais','ían'].map(x=>v.futStem+x);
+  const b=v.pret[5].slice(0,-3);
+  const isub=['ra','ras','ra',null,'rais','ran'].map((x,i)=>i===3?b.slice(0,-1)+ACC[b.slice(-1)]+'ramos':b+x);
+  const cmp=H=>H.map(h=>({h:h,p:v.part}));
+  const s=a=>a.map(t=>({t:t}));
+  const sub=v.sub;
+  return {
+    ind:[
+      ['Presente','現在式',s(v.pres)],
+      ['Pretérito perfecto','現在完成',cmp(HABER.pres)],
+      ['Pretérito indefinido','點過去',s(v.pret)],
+      ['Pretérito imperfecto','線過去',s(v.imp)],
+      ['Pretérito pluscuamperfecto','過去完成',cmp(HABER.imp)],
+      ['Futuro simple','未來式',s(fut)],
+      ['Futuro perfecto','未來完成',cmp(HABER.fut)],
+      ['Condicional simple','條件式',s(cond)],
+      ['Condicional compuesto','條件完成',cmp(HABER.cond)]
+    ],
+    sub:[
+      ['Presente de subjuntivo','現在虛擬',s(sub)],
+      ['Pretérito perfecto de subjuntivo','完成虛擬',cmp(HABER.sub)],
+      ['Pretérito imperfecto de subjuntivo','過去虛擬（-ra）',s(isub)],
+      ['Pretérito pluscuamperfecto de subjuntivo','過去完成虛擬',cmp(HABER.isub)]
+    ],
+    imp:{
+      aff:[v.impTu||v.pres[2],sub[2],v.impNos||sub[3],inf.slice(0,-1)+'d',sub[5]],
+      neg:['no '+sub[1],'no '+sub[2],'no '+sub[3],'no '+sub[4],'no '+sub[5]]
+    },
+    inf:inf,ger:v.ger,part:v.part
+  };
+}
+function build(item){
+  const reg=regular(item.inf);
+  const v=Object.assign({},reg,item.o||{});
+  return {c:conj(item.inf,v),r:conj(item.inf,reg)};
+}
+function cell(c,rc){
+  if(c.h!==undefined){
+    const irr=c.p!==rc.p;
+    return '<td class="es ans">'+c.h+' '+(irr?'<span class="irr">'+c.p+'</span>':c.p)+'</td>';
+  }
+  const irr=c.t!==rc.t;
+  return '<td class="es ans">'+(irr?'<span class="irr">'+c.t+'</span>':c.t)+'</td>';
+}
+function mood(cls,label,rows,rrows){
+  let h='<tr class="mood bg-'+cls+'"><td colspan="7"><span class="chip m-'+cls+'">'+label+'</span></td></tr>';
+  rows.forEach((r,i)=>{
+    h+='<tr><td class="es"><b>'+r[0]+'</b><br><small>'+r[1]+'</small></td>'+r[2].map((c,j)=>cell(c,rrows[i][2][j])).join('')+'</tr>';
+  });
+  return h;
+}
+function render(idx){
+  const item=VERBS[idx], {c,r}=build(item);
+  const irrTag=a=>a;
+  let h='<div class="conj-meta"><span><b class="es">'+item.inf+'</b>（'+item.zh+'）</span>'
+    +'<span>動名詞：<span class="es">'+(c.ger!==r.ger?'<span class="irr">'+c.ger+'</span>':c.ger)+'</span></span>'
+    +'<span>過去分詞：<span class="es">'+(c.part!==r.part?'<span class="irr">'+c.part+'</span>':c.part)+'</span></span></div>';
+  h+='<div class="tbl-scroll"><table><tr><th>時態</th>'+PERS.map(p=>'<th>'+p+'</th>').join('')+'</tr>';
+  h+=mood('ind','Indicativo 陳述事實',c.ind,r.ind);
+  h+=mood('sub','Subjuntivo 主觀 / 虛擬',c.sub,r.sub);
+  h+='</table></div>';
+  const ih=['tú','usted','nosotros','vosotros','ustedes'];
+  h+='<div class="tbl-scroll"><table><tr><th><span class="chip m-imp">Imperativo 命令</span></th>'+ih.map(p=>'<th>'+p+'</th>').join('')+'</tr>';
+  h+='<tr><td><b>肯定</b></td>'+c.imp.aff.map((x,i)=>'<td class="es ans">'+(x!==r.imp.aff[i]?'<span class="irr">'+x+'</span>':x)+'</td>').join('')+'</tr>';
+  h+='<tr><td><b>否定</b></td>'+c.imp.neg.map((x,i)=>'<td class="es ans">'+(x!==r.imp.neg[i]?'<span class="irr">'+x+'</span>':x)+'</td>').join('')+'</tr>';
+  h+='</table></div>';
+  document.getElementById('conjOut').innerHTML=h;
+}
+(function(){
+  if(typeof document==='undefined'||!document.getElementById('verbSel')) return;
+  const sel=document.getElementById('verbSel');
+  const og1=document.createElement('optgroup');og1.label='規則動詞';
+  const og2=document.createElement('optgroup');og2.label='不規則動詞';
+  VERBS.forEach((v,i)=>{
+    const o=document.createElement('option');o.value=i;o.textContent=v.inf+'　'+v.zh;
+    (i<REG_COUNT?og1:og2).appendChild(o);
+  });
+  sel.appendChild(og1);sel.appendChild(og2);
+  sel.addEventListener('change',()=>render(+sel.value));
+  const out=document.getElementById('conjOut');
+  document.getElementById('quizToggle').addEventListener('change',e=>{
+    out.classList.toggle('quiz',e.target.checked);
+    out.querySelectorAll('td.ans.show').forEach(td=>td.classList.remove('show'));
+  });
+  out.addEventListener('click',e=>{
+    const td=e.target.closest('td.ans');
+    if(td&&out.classList.contains('quiz')) td.classList.toggle('show');
+  });
+  render(0);
+})();
 </script>
 </body>
 </html>
